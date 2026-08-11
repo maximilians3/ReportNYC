@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report NYC</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="nav-brand">ReportNYC</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active" aria-current="page">Report</a></li>
+            <li><a href="mission.html">Our Mission</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>ReportNYC</h1>
+        <p class="tagline">No login. No identification. Just report your issue!</p>
+    </header>
+
+    <main>
+        <form id="report-form" novalidate>
+            <fieldset class="issue-type-fieldset">
+                <legend>What kind of issue are you reporting?</legend>
+                <div class="issue-type-grid">
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Noise" required>
+                        <span>Noise 🔊</span>
+                    </label>
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Pothole">
+                        <span>Pothole 🕳️</span>
+                    </label>
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Building Safety">
+                        <span>Building Safety 🏚️</span>
+                    </label>
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Public Safety">
+                        <span>Public Safety 🚨</span>
+                    </label>
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Park Safety">
+                        <span>Park Safety 🌳</span>
+                    </label>
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Vandalism">
+                        <span>Vandalism 🖌️ </span>
+                    </label>
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Pollution">
+                        <span>Pollution 🚯 </span>
+                    </label>
+                    <label class="issue-type-card">
+                        <input type="radio" name="issue-type" value="Littering">
+                        <span>Littering 🚮 </span>
+                    </label>
+                    <label class ="issue-type-card">
+                        <input type ="radio" name="issue-type" value="Other">
+                        <span>Other</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="description">Describe the issue</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Upload a photo (optional)</label>
+                <input type="file" id="image" name="image" accept="image/*">
+            </div>
+
+            <div class="form-group location-group">
+            </label>Where is this located?</label>
+                <div class="location-controls">
+                    <button type="button" id="use-location-btn">Use My Location</button>
+                    <input type="text" id="address-input" placeholder="Or type an address">
+                    <button type="button" id="find-address-btn">Find Address</button>
+                </div>
+                <div id="map"></div>
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+                <input type="hidden" id="address" name="address">
+            </div>
+
+            <button type="submit" id="submit-btn">Submit Report</button>
+            <p id="form-status" class="form-status" role="status"></p>
+        </form>
+
+        <section class="reports-feed">
+            <h2>Recent Reports</h2>
+            <ul id="reports-list"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ReportNYC</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="script.js" defer></script>
+</body>
+</html>
