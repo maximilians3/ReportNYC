@@ -154,6 +154,7 @@ legend {
 
 textarea,
 input[type="text"],
+input[type="email"],
 input[type="file"] {
     width: 100%;
     padding: 0.6rem;
@@ -245,6 +246,7 @@ button:hover {
 }
 
 .report-card {
+    position: relative;
     display: flex;
     gap: 0.75rem;
     background-color: var(--color-white);
@@ -254,11 +256,24 @@ button:hover {
     padding: 0.75rem;
 }
 
+.report-id {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--color-blue-dark);
+}
+
 .report-card img {
     width: 70px;
     height: 70px;
     object-fit: cover;
     border-radius: 6px;
+}
+
+.report-card-body {
+    padding-bottom: 1.25rem;
 }
 
 .report-card-body h3 {
@@ -269,6 +284,55 @@ button:hover {
 .report-card-body p {
     margin: 0;
     font-size: 0.9rem;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.team-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.team-member img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--color-blue);
+}
+
+.team-member h2 {
+    margin: 0.75rem 0 0.25rem;
+    color: var(--color-dark-grey);
+    font-size: 1.1rem;
+}
+
+.team-email {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-dark-grey);
+}
+
+@media (max-width: 600px) {
+    .team-row {
+        flex-direction: column;
+        align-items: center;
+    }
 }
 
 footer {

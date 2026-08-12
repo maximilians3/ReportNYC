@@ -63,10 +63,24 @@ function initMap() {
     }).addTo(map);
 }
 
+// Reverse geocoding via Nominatim: turns coordinates into a street address.
+async function reverseGeocode(lat, lng) {
+    try {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`;
+        const response = await fetch(url);
+        const result = await response.json();
+        return result.display_name || "";
+    } catch (err) {
+        console.error("Reverse geocoding failed:", err);
+        return "";
+    }
+}
+
 function setSelectedLocation(lat, lng, address) {
     document.getElementById("latitude").value = lat;
     document.getElementById("longitude").value = lng;
     document.getElementById("address").value = address || "";
+    document.getElementById("address-input").value = address || "";
 
     if (selectedMarker) {
         map.removeLayer(selectedMarker);
@@ -75,22 +89,14 @@ function setSelectedLocation(lat, lng, address) {
 
     // Lets the user fine-tune the exact spot by dragging the pin.
     selectedMarker.on("dragend", async () => {
-    const pos = selectedMarker.getLatLng();
-    document.getElementById("latitude").value = pos.lat;
-    document.getElementById("longitude").value = pos.lng;
+        const pos = selectedMarker.getLatLng();
+        document.getElementById("latitude").value = pos.lat;
+        document.getElementById("longitude").value = pos.lng;
 
-    try {
-        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.lat}&lon=${pos.lng}`;
-        const response = await fetch(url);
-        const result = await response.json();
-        const newAddress = result.display_name || "";
-
+        const newAddress = await reverseGeocode(pos.lat, pos.lng);
         document.getElementById("address").value = newAddress;
         document.getElementById("address-input").value = newAddress;
-    } catch (err) {
-        console.error("Reverse geocoding failed:", err);
-    }
-});
+    });
     map.setView([lat, lng], 15);
 }
 
@@ -103,9 +109,15 @@ function handleUseLocation() {
         return;
     }
     navigator.geolocation.getCurrentPosition(
-        (position) => {
+        async (position) => {
             const { latitude, longitude } = position.coords;
             setSelectedLocation(latitude, longitude, "");
+
+            showFormStatus("Looking up address...", "");
+            const address = await reverseGeocode(latitude, longitude);
+            document.getElementById("address").value = address;
+            document.getElementById("address-input").value = address;
+            showFormStatus("", "");
         },
         () => {
             // Permission denied or no fix available - degrade gracefully
@@ -187,6 +199,7 @@ function addReportListItem(report) {
     const li = document.createElement("li");
     li.className = "report-card";
     li.innerHTML = `
+        <span class="report-id">#${report.id}</span>
         ${report.image_url ? `<img src="${report.image_url}" alt="${report.issue_type}">` : ""}
         <div class="report-card-body">
             <h3>${ISSUE_TYPE_ICONS[report.issue_type] || ""} ${report.issue_type}</h3>

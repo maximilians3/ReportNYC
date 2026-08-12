@@ -69,7 +69,7 @@
 
             <div class="form-group">
                 <label for="description">Describe the issue</label>
-                <textarea id="description" name="description" rows="4" required></textarea>
+                <textarea id="description" placeholder="Enter text here." name="description" rows="4" required></textarea>
             </div>
 
             <div class="form-group">
@@ -78,7 +78,7 @@
             </div>
 
             <div class="form-group location-group">
-            </label>Where is this located?</label>
+                <label>Where is this located?</label>
                 <div class="location-controls">
                     <button type="button" id="use-location-btn">Use My Location</button>
                     <input type="text" id="address-input" placeholder="Or type an address">
@@ -88,6 +88,11 @@
                 <input type="hidden" id="latitude" name="latitude">
                 <input type="hidden" id="longitude" name="longitude">
                 <input type="hidden" id="address" name="address">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email (optional, for updates)</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
             </div>
 
             <button type="submit" id="submit-btn">Submit Report</button>
